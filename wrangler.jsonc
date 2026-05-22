@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "thrive-mcp-api-mcp-server",
+	"name": "leadsnap-mcp-server",
 	"main": "src/worker.ts",
 	"compatibility_date": "2025-03-10",
 	"compatibility_flags": [
@@ -29,7 +29,7 @@
 	"kv_namespaces": [
 		{
 			"binding": "remote_mcp_server_oauth_kv1",
-			"id": "2839f5afa0b84506a37ec7049704404e"
+			"id": "975b4d898dcc4d3ebaef23abe80bfe1a"
 		},
 		{
 			"binding": "OAUTH_KV",
