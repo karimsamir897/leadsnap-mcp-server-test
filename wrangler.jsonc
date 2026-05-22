@@ -1,0 +1,50 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "thrive-mcp-api-mcp-server",
+	"main": "src/worker.ts",
+	"compatibility_date": "2025-03-10",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"migrations": [
+		{
+			"new_sqlite_classes": [
+				"MyMCP"
+			],
+			"tag": "v1"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"class_name": "MyMCP",
+				"name": "MCP_OBJECT"
+			}
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "remote_mcp_server_oauth_kv1",
+			"id": "2839f5afa0b84506a37ec7049704404e"
+		},
+		{
+			"binding": "OAUTH_KV",
+			"id": "cfa5e36dade64aeb8e454656841516b9",
+			"remote": true
+		}
+	],
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"directory": "./static/",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"MCP_ENVIRONMENT": "Leadsnap"
+	}
+}
