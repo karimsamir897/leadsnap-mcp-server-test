@@ -5,7 +5,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "leadsnap-mcp-server",
-	"main": "src/index.ts",
+	"main": "src/worker.ts",
 	"compatibility_date": "2025-03-10",
 	"compatibility_flags": [
 		"nodejs_compat"
@@ -43,5 +43,8 @@
 	"assets": {
 		"directory": "./static/",
 		"binding": "ASSETS"
-	}
+	},
+  "vars": {
+    "MCP_ENVIRONMENT": "Leadsnap"
+  }
 }
