@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Usage: node scripts/set-env.js <environment>
+ * Usage: node scripts/set-env.js <environment> [worker-name]
  *
  * Locks the OAuth auth screen to a single environment without touching any
  * manually-managed source files. It works by:
@@ -11,25 +11,34 @@
  *      hidden <input> at response time.
  *   2. Pointing wrangler.jsonc "main" at src/worker.ts.
  *   3. Setting MCP_ENVIRONMENT in wrangler.jsonc vars and .dev.vars.
+ *   4. Updating the worker name in wrangler.jsonc (prompts if not supplied).
  *
  * src/index.ts, src/utils.ts, and src/app.ts are never modified.
  *
- * Valid environments: staging, thrive, production
+ * Valid environments: Staging, Thrive, Leadsnap
  */
 
 const fs = require('fs');
 const path = require('path');
+const readline = require('readline');
 
 const VALID_ENVS = ['Staging', 'Thrive', 'Leadsnap'];
 const targetEnv = process.argv[2];
 
 if (!targetEnv || !VALID_ENVS.includes(targetEnv)) {
-  console.error('Usage: node scripts/set-env.js <environment>');
+  console.error('Usage: node scripts/set-env.js <environment> [worker-name]');
   console.error(`Valid environments: ${VALID_ENVS.join(', ')}`);
   process.exit(1);
 }
 
 const root = path.join(__dirname, '..');
+
+function prompt(question) {
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  return new Promise(resolve => rl.question(question, answer => { rl.close(); resolve(answer.trim()); }));
+}
+
+async function main() {
 
 // ─── 1. Generate src/worker.ts ────────────────────────────────────────────────
 

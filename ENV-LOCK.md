@@ -101,3 +101,22 @@ If `MCP_ENVIRONMENT` is not set, the worker passes responses through untouched (
 ```
 
 To switch environments, re-run `set-env.js` with a different argument and redeploy.
+
+---
+
+## Rollback — Restore the Environment Dropdown
+
+```bash
+node scripts/unlock-env.js
+wrangler deploy
+```
+
+That's it. The script reverses all three writes made by `set-env.js`:
+
+| What changes | Before (locked) | After (unlocked) |
+|---|---|---|
+| `wrangler.jsonc` `"main"` | `src/worker.ts` | `src/index.ts` |
+| `wrangler.jsonc` vars | `"MCP_ENVIRONMENT": "..."` | removed |
+| `.dev.vars` | `MCP_ENVIRONMENT=...` | removed |
+
+`src/worker.ts` is left in place but is no longer the entry point and will not run.
